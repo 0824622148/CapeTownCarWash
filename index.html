@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cape Town's premium mobile car wash and valet service. We come to you — home, work, or anywhere in Cape Town. Book via WhatsApp today.">
+    <meta name="theme-color" content="#080808">
+    <title>Cape Town Valet | Premium Mobile Car Wash & Detailing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── RESET & TOKENS ── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black:   #080808;
+            --dark:    #0f0f0f;
+            --char:    #1a1a1a;
+            --surf:    #222;
+            --surf2:   #2a2a2a;
+            --gold:    #c9a442;
+            --gold-lt: #e8c96b;
+            --gold-dk: #9a7a22;
+            --gold-g:  linear-gradient(135deg,#c9a442 0%,#f0d070 50%,#c9a442 100%);
+            --white:   #fff;
+            --g1:      #e0e0e0;
+            --g2:      #aaa;
+            --g3:      #666;
+            --border:  rgba(201,164,66,.2);
+            --sh-gold: 0 0 30px rgba(201,164,66,.15);
+            --ff:      'Poppins', sans-serif;
+            --ease:    .3s ease;
+            --r:       12px;
+            --r2:      20px;
+        }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { font-family: var(--ff); background: var(--black); color: var(--white); overflow-x: hidden; line-height: 1.6; }
+
+        /* ── UTILITY ── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section    { padding: 100px 0; }
+        .lbl        { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+        .h2         { font-size: clamp(30px,5vw,52px); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+        .lead       { font-size: 16px; color: var(--g2); max-width: 560px; line-height: 1.85; }
+        .gold       { color: var(--gold); }
+        .gold-g     { background: var(--gold-g); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .tc         { text-align: center; }
+        .tc .lead   { margin: 0 auto; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 9px;
+            padding: 15px 30px; border-radius: 50px; font-family: var(--ff);
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            transition: var(--ease); text-decoration: none; border: none; white-space: nowrap;
+        }
+        .btn-gold    { background: var(--gold-g); color: var(--black); box-shadow: 0 4px 20px rgba(201,164,66,.3); }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,164,66,.5); }
+        .btn-out     { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,.25); }
+        .btn-out:hover { border-color: var(--gold); color: var(--gold); }
+        .btn-w       { width: 100%; justify-content: center; }
+
+        /* ── REVEAL ── */
+        .rev,.rev-l,.rev-r { opacity: 0; transition: opacity .7s ease, transform .7s ease; }
+        .rev   { transform: translateY(40px); }
+        .rev-l { transform: translateX(-40px); }
+        .rev-r { transform: translateX(40px); }
+        .on { opacity: 1 !important; transform: none !important; }
+
+        /* ── HEADER ── */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 0; transition: all .4s ease;
+        }
+        header.scrolled {
+            background: rgba(8,8,8,.96); backdrop-filter: blur(20px);
+            padding: 13px 0; border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 30px rgba(0,0,0,.5);
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; }
+        .logo { text-decoration: none; display: flex; flex-direction: column; }
+        .logo-m { font-size: 19px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--white); line-height: 1; }
+        .logo-m span { color: var(--gold); }
+        .logo-s { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
+        .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+        .nav-links a { font-size: 13px; font-weight: 500; color: var(--g1); text-decoration: none; transition: color var(--ease); }
+        .nav-links a:hover { color: var(--gold); }
+        .ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+        .ham span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--ease); }
+
+        /* mobile nav */
+        .mob-nav {
+            display: none; position: fixed; inset: 0; background: rgba(8,8,8,.98);
+            z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+        }
+        .mob-nav.open { display: flex; }
+        .mob-nav a { font-size: 26px; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; transition: color var(--ease); }
+        .mob-nav a:hover { color: var(--gold); }
+        .mob-close { position: absolute; top: 22px; right: 24px; background: none; border: none; color: var(--white); font-size: 26px; cursor: pointer; }
+
+        /* ── HERO ── */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 65% 45%, rgba(201,164,66,.07) 0%, transparent 65%),
+                radial-gradient(ellipse at 5% 85%, rgba(201,164,66,.04) 0%, transparent 50%),
+                linear-gradient(135deg,#0a0a0a 0%,#111 50%,#0a0a0a 100%);
+        }
+        .hero-bg::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(201,164,66,.035) 1px,transparent 1px),
+                              linear-gradient(90deg,rgba(201,164,66,.035) 1px,transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-bg::after {
+            content: ''; position: absolute; top: 15%; right: 8%;
+            width: 480px; height: 480px;
+            background: radial-gradient(circle,rgba(201,164,66,.1) 0%,transparent 70%);
+            border-radius: 50%; animation: orb 5s ease-in-out infinite;
+        }
+        @keyframes orb { 0%,100%{transform:scale(1);opacity:.6} 50%{transform:scale(1.12);opacity:1} }
+
+        .hero-inner { position: relative; z-index: 2; padding: 130px 0 90px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(201,164,66,.08); border: 1px solid rgba(201,164,66,.3);
+            border-radius: 50px; padding: 8px 18px; font-size: 11px; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase; color: var(--gold);
+            margin-bottom: 28px; animation: fadeUp .8s ease .2s both;
+        }
+        .badge-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 1.6s ease-in-out infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+        .hero-title { font-size: clamp(38px,6vw,68px); font-weight: 800; line-height: 1.1; margin-bottom: 22px; animation: fadeUp .8s ease .4s both; }
+        .hero-desc  { font-size: 17px; color: var(--g2); margin-bottom: 36px; line-height: 1.85; animation: fadeUp .8s ease .6s both; }
+        .hero-ctas  { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .8s ease .8s both; }
+        .hero-stats {
+            display: flex; gap: 36px; flex-wrap: wrap;
+            margin-top: 56px; padding-top: 36px;
+            border-top: 1px solid rgba(255,255,255,.07);
+            animation: fadeUp .8s ease 1s both;
+        }
+        .stat-n { font-size: 30px; font-weight: 800; color: var(--gold); line-height: 1; }
+        .stat-l { font-size: 11px; color: var(--g2); margin-top: 4px; }
+
+        /* hero visual */
+        .hero-visual { animation: fadeUp .9s ease .5s both; }
+        .hero-img {
+            width: 100%; aspect-ratio: 4/3; background: var(--char);
+            border: 1px solid rgba(201,164,66,.12); border-radius: var(--r2);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 14px; position: relative; overflow: hidden;
+        }
+        .hero-img::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, rgba(201,164,66,.07) 0%, transparent 70%);
+        }
+        .hero-img i   { font-size: 72px; color: var(--gold); opacity: .5; position: relative; }
+        .hero-img span{ font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--g3); position: relative; }
+        .hero-tag {
+            position: absolute; bottom: 20px; left: 20px; z-index: 2;
+            background: rgba(8,8,8,.85); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px;
+        }
+        .hero-tag strong { display: block; font-size: 13px; font-weight: 700; color: var(--gold); }
+        .hero-tag span   { font-size: 11px; color: var(--g2); }
+
+        /* ── TRUST BAR ── */
+        .trust { background: var(--char); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 0; }
+        .trust-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .trust-item { display: flex; align-items: center; gap: 12px; }
+        .trust-ico { width: 40px; height: 40px; background: rgba(201,164,66,.08); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 15px; flex-shrink: 0; }
+        .trust-item strong { display: block; font-size: 14px; font-weight: 700; }
+        .trust-item em     { font-size: 11px; color: var(--g2); font-style: normal; }
+        .t-div { width: 1px; height: 36px; background: rgba(255,255,255,.07); }
+
+        /* ── SERVICES ── */
+        #services { background: var(--dark); }
+        .srv-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 22px; margin-top: 56px; }
+        .srv {
+            background: var(--char); border: 1px solid rgba(255,255,255,.05);
+            border-radius: var(--r2); padding: 34px 26px;
+            transition: all .4s ease; position: relative; overflow: hidden;
+        }
+        .srv::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold-g); transform: scaleX(0); transition: transform .4s ease; }
+        .srv:hover { border-color: var(--border); transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,.35), var(--sh-gold); }
+        .srv:hover::before { transform: scaleX(1); }
+        .srv-ico { width: 60px; height: 60px; background: rgba(201,164,66,.08); border: 1px solid rgba(201,164,66,.18); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--gold); margin-bottom: 22px; transition: all .3s ease; }
+        .srv:hover .srv-ico { background: rgba(201,164,66,.13); transform: scale(1.05); }
+        .srv h3  { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .srv p   { font-size: 13px; color: var(--g2); line-height: 1.75; margin-bottom: 18px; }
+        .srv ul  { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        .srv li  { font-size: 12px; color: var(--g2); display: flex; align-items: center; gap: 8px; }
+        .srv li::before { content: ''; width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+        /* ── HOW IT WORKS ── */
+        .how { background: var(--black); position: relative; overflow: hidden; }
+        .how::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 500px; background: radial-gradient(ellipse,rgba(201,164,66,.04) 0%,transparent 70%); pointer-events: none; }
+        .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 36px; margin-top: 56px; position: relative; }
+        .steps::before { content: ''; position: absolute; top: 35px; left: 16.66%; right: 16.66%; height: 1px; background: linear-gradient(90deg,transparent,rgba(201,164,66,.25),transparent); }
+        .step { text-align: center; }
+        .step-n { width: 70px; height: 70px; background: var(--char); border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: var(--gold); margin: 0 auto 24px; transition: all .3s ease; }
+        .step:hover .step-n { background: rgba(201,164,66,.08); border-color: var(--gold); box-shadow: 0 0 24px rgba(201,164,66,.2); }
+        .step-ico { font-size: 26px; color: var(--gold); margin-bottom: 14px; }
+        .step h3  { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+        .step p   { font-size: 13px; color: var(--g2); line-height: 1.75; }
+
+        /* ── PRICING ── */
+        #pricing { background: var(--dark); }
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 26px; margin-top: 56px; align-items: start; }
+        .pc {
+            background: var(--char); border: 1px solid rgba(255,255,255,.05);
+            border-radius: var(--r2); padding: 38px 30px; position: relative; transition: all .3s ease;
+        }
+        .pc:hover { transform: translateY(-4px); }
+        .pc.hot {
+            background: linear-gradient(145deg,#1e1a0e 0%,#181508 100%);
+            border: 1px solid rgba(201,164,66,.38);
+            box-shadow: 0 0 60px rgba(201,164,66,.08);
+            transform: scale(1.025);
+        }
+        .pc.hot:hover { transform: scale(1.025) translateY(-4px); }
+        .pc-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--gold-g); color: var(--black); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 18px; border-radius: 50px; white-space: nowrap; }
+        .pc-tier { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+        .pc-name { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+        .pc-tag  { font-size: 12px; color: var(--g2); margin-bottom: 26px; }
+        .pc-amt  { display: flex; align-items: baseline; gap: 3px; margin-bottom: 3px; }
+        .pc-cur  { font-size: 17px; font-weight: 700; color: var(--gold); }
+        .pc-val  { font-size: 50px; font-weight: 800; line-height: 1; }
+        .pc-note { font-size: 11px; color: var(--g3); margin-bottom: 26px; }
+        .pc-div  { height: 1px; background: rgba(255,255,255,.06); margin-bottom: 26px; }
+        .pc-feats { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .pc-feats li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--g1); }
+        .pc-feats li i { color: var(--gold); font-size: 12px; flex-shrink: 0; }
+        .pc-feats li.no { color: var(--g3); text-decoration: line-through; }
+        .pc-feats li.no i { color: var(--g3); }
+        .price-note { text-align: center; margin-top: 44px; font-size: 13px; color: var(--g2); }
+        .price-note strong { color: var(--gold); }
+
+        /* ── INLINE CTA BAND ── */
+        .cta-band {
+            background: linear-gradient(135deg,#0f0d06 0%,#111108 50%,#0a0a0a 100%);
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+            padding: 90px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .cta-band::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 700px; height: 360px; background: radial-gradient(ellipse,rgba(201,164,66,.07) 0%,transparent 70%); pointer-events: none; }
+        .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+
+        /* ── GALLERY ── */
+        #gallery { background: var(--black); }
+        .gal-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-top: 56px; }
+        .gi { position: relative; border-radius: var(--r); overflow: hidden; cursor: pointer; }
+        .gi.span2 { grid-column: span 2; }
+        .gp {
+            width: 100%; background: var(--char); border: 1px solid rgba(255,255,255,.05);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 10px; transition: transform .4s ease; position: relative; overflow: hidden;
+        }
+        .gp::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center,rgba(201,164,66,.05) 0%,transparent 70%); }
+        .gi.span2 .gp { aspect-ratio: 21/8; }
+        .gi:not(.span2) .gp { aspect-ratio: 4/3; }
+        .gp i    { font-size: 36px; color: var(--gold); opacity: .35; position: relative; }
+        .gp span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--g3); position: relative; }
+        .gp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+        .ba-ph { position: relative; overflow: hidden; }
+        .ba-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .hero-img > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: 1; }
+        .g-ov { position: absolute; inset: 0; background: linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 55%); opacity: 0; transition: opacity .3s ease; display: flex; align-items: flex-end; padding: 20px; }
+        .gi:hover .g-ov { opacity: 1; }
+        .gi:hover .gp   { transform: scale(1.02); }
+        .g-lbl { font-size: 13px; font-weight: 600; }
+
+        /* before / after */
+        .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+        .ba-side { position: relative; }
+        .ba-ph { width: 100%; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .ba-before { background: linear-gradient(135deg,#1a1a1a,#111); color: var(--g3); border: 1px solid rgba(255,255,255,.04); }
+        .ba-after  { background: linear-gradient(135deg,#1e1a0e,#131007); color: var(--gold); border: 1px solid rgba(201,164,66,.14); }
+        .ba-tag { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.75); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.1); border-radius: 4px; padding: 3px 9px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .ba-before .ba-tag { color: var(--g2); }
+        .ba-after  .ba-tag { color: var(--gold); border-color: rgba(201,164,66,.3); }
+
+        /* ── TESTIMONIALS ── */
+        .testi { background: var(--dark); }
+        .tg { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 22px; margin-top: 56px; }
+        .tc-card { background: var(--char); border: 1px solid rgba(255,255,255,.05); border-radius: var(--r2); padding: 30px; transition: all .3s ease; }
+        .tc-card:hover { border-color: var(--border); transform: translateY(-4px); }
+        .stars i { color: var(--gold); font-size: 13px; }
+        .stars   { margin-bottom: 18px; }
+        .tq { font-size: 14px; color: var(--g1); line-height: 1.8; margin-bottom: 22px; font-style: italic; }
+        .ta { display: flex; align-items: center; gap: 12px; }
+        .av { width: 46px; height: 46px; background: rgba(201,164,66,.12); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+        .an { font-size: 14px; font-weight: 600; }
+        .al { font-size: 11px; color: var(--g2); }
+
+        /* ── AREAS ── */
+        .areas { background: var(--black); }
+        .areas-g { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 10px; margin-top: 44px; }
+        .area { background: var(--char); border: 1px solid rgba(255,255,255,.05); border-radius: 8px; padding: 11px 14px; text-align: center; font-size: 12px; font-weight: 500; color: var(--g1); transition: all .3s ease; }
+        .area:hover { border-color: var(--border); color: var(--gold); }
+        .area i { display: block; color: var(--gold); font-size: 9px; margin-bottom: 4px; }
+
+        /* ── CONTACT ── */
+        #contact { background: var(--dark); }
+        .con-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 56px; align-items: start; }
+        .con-info { display: flex; flex-direction: column; gap: 26px; }
+        .con-intro { font-size: 15px; color: var(--g2); line-height: 1.85; }
+        .con-item { display: flex; gap: 18px; align-items: flex-start; }
+        .con-ico { width: 50px; height: 50px; background: rgba(201,164,66,.08); border: 1px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 19px; flex-shrink: 0; }
+        .con-t { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+        .con-v { font-size: 14px; color: var(--g1); }
+        .con-form { background: var(--char); border: 1px solid rgba(255,255,255,.05); border-radius: var(--r2); padding: 38px 34px; }
+        .form-h  { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+        .form-sh { font-size: 13px; color: var(--g2); margin-bottom: 28px; }
+        .fg  { margin-bottom: 18px; }
+        .flb { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--g2); margin-bottom: 7px; }
+        .fi {
+            width: 100%; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+            border-radius: 10px; padding: 13px 16px; font-family: var(--ff); font-size: 14px;
+            color: var(--white); transition: all .3s ease; outline: none;
+        }
+        .fi:focus { border-color: var(--gold); background: rgba(201,164,66,.04); box-shadow: 0 0 0 3px rgba(201,164,66,.1); }
+        .fi::placeholder { color: var(--g3); }
+        select.fi {
+            cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23c9a442' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 13px center; padding-right: 38px;
+        }
+        select.fi option { background: var(--char); }
+        textarea.fi { resize: vertical; min-height: 90px; }
+        .f2col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        /* ── WHATSAPP FLOAT ── */
+        .wa-float { position: fixed; bottom: 28px; right: 28px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .wa-tip {
+            background: var(--char); border: 1px solid var(--border); border-radius: 10px;
+            padding: 9px 14px; font-size: 12px; font-weight: 500; color: var(--white);
+            white-space: nowrap; box-shadow: 0 8px 28px rgba(0,0,0,.4);
+            opacity: 0; transform: translateX(8px); transition: all .3s ease; pointer-events: none;
+        }
+        .wa-float:hover .wa-tip { opacity: 1; transform: translateX(0); }
+        .wa-btn {
+            width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: #fff;
+            font-size: 26px; text-decoration: none; position: relative;
+            box-shadow: 0 4px 20px rgba(37,211,102,.4); transition: all .3s ease;
+            animation: wabounce 2.5s ease-in-out 4s infinite;
+        }
+        .wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,.6); }
+        @keyframes wabounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+        .wa-ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(37,211,102,.45); animation: waring 2s ease-out infinite; }
+        @keyframes waring { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.55);opacity:0} }
+
+        /* ── FOOTER ── */
+        footer { background: var(--char); border-top: 1px solid var(--border); padding: 60px 0 28px; }
+        .foot-g { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 44px; }
+        .foot-brand p { font-size: 13px; color: var(--g2); line-height: 1.85; margin: 14px 0 22px; max-width: 280px; }
+        .soc { display: flex; gap: 10px; }
+        .soc a { width: 36px; height: 36px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--g2); font-size: 14px; text-decoration: none; transition: all .3s ease; }
+        .soc a:hover { background: rgba(201,164,66,.1); border-color: var(--border); color: var(--gold); }
+        .foot-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+        .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .foot-col a  { font-size: 13px; color: var(--g2); text-decoration: none; transition: color var(--ease); }
+        .foot-col a:hover { color: var(--gold); }
+        .foot-bot { border-top: 1px solid rgba(255,255,255,.06); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+        .foot-bot p { font-size: 12px; color: var(--g3); }
+        .foot-bot span { color: var(--gold); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 0; }
+            .hero-visual { display: none; }
+            .foot-g { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 68px 0; }
+            .nav-links,.nav-cta-wrap { display: none; }
+            .ham { display: flex; }
+            .steps { grid-template-columns: 1fr; }
+            .steps::before { display: none; }
+            .con-grid { grid-template-columns: 1fr; gap: 36px; }
+            .f2col { grid-template-columns: 1fr; }
+            .foot-g { grid-template-columns: 1fr; gap: 28px; }
+            .trust-in { justify-content: center; }
+            .t-div { display: none; }
+            .price-grid { grid-template-columns: 1fr; }
+            .pc.hot { transform: scale(1); }
+            .gal-grid { grid-template-columns: 1fr; }
+            .gi.span2 { grid-column: span 1; }
+            .gi.span2 .gp { aspect-ratio: 16/9; }
+            .ba { grid-template-columns: 1fr 1fr; }
+            .wa-float { bottom: 18px; right: 18px; }
+            .con-form { padding: 26px 18px; }
+        }
+        @media (max-width: 500px) {
+            .hero-title { font-size: 34px; }
+            .hero-ctas { flex-direction: column; }
+            .hero-ctas .btn { width: 100%; justify-content: center; }
+            .cta-btns { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+    <button class="mob-close" onclick="navToggle()">✕</button>
+    <a href="#home"     onclick="navToggle()">Home</a>
+    <a href="#services" onclick="navToggle()">Services</a>
+    <a href="#pricing"  onclick="navToggle()">Pricing</a>
+    <a href="#gallery"  onclick="navToggle()">Gallery</a>
+    <a href="#contact"  onclick="navToggle()">Book Now</a>
+</div>
+
+<!-- HEADER -->
+<header id="hdr">
+    <div class="container">
+        <nav class="nav">
+            <a href="#home" class="logo">
+                <span class="logo-m">Cape Town <span>Valet</span></span>
+                <span class="logo-s">Premium Mobile Detailing</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta-wrap">
+                <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20a%20car%20wash" class="btn btn-gold" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Book Now
+                </a>
+            </div>
+            <div class="ham" onclick="navToggle()"><span></span><span></span><span></span></div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <div class="hero-badge"><span class="badge-dot"></span> Now Serving Cape Town &amp; Surrounds</div>
+                <h1 class="hero-title">
+                    Your Car Deserves<br>
+                    <span class="gold-g">The Very Best.</span><br>
+                    We Come To You.
+                </h1>
+                <p class="hero-desc">Premium mobile car wash and valet delivered to your door. No queues, no driving — just a spotless car at your home, office, or anywhere in Cape Town.</p>
+                <div class="hero-ctas">
+                    <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20a%20car%20wash" class="btn btn-gold" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                    </a>
+                    <a href="#pricing" class="btn btn-out">View Packages <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-stats">
+                    <div><div class="stat-n">500+</div><div class="stat-l">Cars Detailed</div></div>
+                    <div><div class="stat-n">5 ★</div><div class="stat-l">Average Rating</div></div>
+                    <div><div class="stat-n">3+ Yrs</div><div class="stat-l">Serving Cape Town</div></div>
+                    <div><div class="stat-n">100%</div><div class="stat-l">Satisfaction Guarantee</div></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-img">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1400&q=80" alt="Premium black luxury car detailing Cape Town" loading="eager">
+                    <div class="hero-tag">
+                        <strong>Mobile Detailing</strong>
+                        <span>We come to you — Cape Town wide</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+    <div class="container">
+        <div class="trust-in">
+            <div class="trust-item"><div class="trust-ico"><i class="fas fa-shield-alt"></i></div><div><strong>Fully Insured</strong><em>Your vehicle protected</em></div></div>
+            <div class="t-div"></div>
+            <div class="trust-item"><div class="trust-ico"><i class="fas fa-star"></i></div><div><strong>5-Star Rated</strong><em>Google &amp; Facebook reviews</em></div></div>
+            <div class="t-div"></div>
+            <div class="trust-item"><div class="trust-ico"><i class="fas fa-clock"></i></div><div><strong>On-Time, Every Time</strong><em>Punctual &amp; professional</em></div></div>
+            <div class="t-div"></div>
+            <div class="trust-item"><div class="trust-ico"><i class="fas fa-leaf"></i></div><div><strong>Eco-Friendly</strong><em>Low-water wash methods</em></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="tc rev">
+            <span class="lbl">What We Offer</span>
+            <h2 class="h2">Premium Detailing<br><span class="gold-g">At Your Location</span></h2>
+            <p class="lead">Every service performed by trained professionals using premium products — the full detailing studio delivered to you.</p>
+        </div>
+        <div class="srv-grid">
+            <div class="srv rev">
+                <div class="srv-ico"><i class="fas fa-tint"></i></div>
+                <h3>Exterior Wash</h3>
+                <p>Thorough hand wash using pH-balanced shampoos safe for all paint types. Leaves your car showroom clean.</p>
+                <ul><li>Full body hand wash</li><li>Wheel &amp; tyre clean</li><li>Windows &amp; mirrors</li><li>Blow dry &amp; wipe down</li></ul>
+            </div>
+            <div class="srv rev">
+                <div class="srv-ico"><i class="fas fa-couch"></i></div>
+                <h3>Interior Detail</h3>
+                <p>Deep interior cleaning that removes dirt, dust, and odours. Your cabin will feel brand new after every visit.</p>
+                <ul><li>Full vacuum (seats, boot, mats)</li><li>Dashboard &amp; console wipe</li><li>Leather/fabric treatment</li><li>Deodorising spray</li></ul>
+            </div>
+            <div class="srv rev">
+                <div class="srv-ico"><i class="fas fa-gem"></i></div>
+                <h3>Full Valet</h3>
+                <p>Our signature service — complete exterior and interior detailing, the full transformation in a single visit.</p>
+                <ul><li>Exterior + Interior combined</li><li>Tyre dressing &amp; shine</li><li>Engine bay clean</li><li>Wax or sealant protection</li></ul>
+            </div>
+            <div class="srv rev">
+                <div class="srv-ico"><i class="fas fa-magic"></i></div>
+                <h3>Paint Correction</h3>
+                <p>Removes swirl marks, light scratches, and oxidation to restore your paint's original depth and gloss.</p>
+                <ul><li>Single or multi-stage polish</li><li>Machine polishing</li><li>Swirl &amp; scratch removal</li><li>Paint sealant finish</li></ul>
+            </div>
+            <div class="srv rev">
+                <div class="srv-ico"><i class="fas fa-shield-alt"></i></div>
+                <h3>Ceramic Coating</h3>
+                <p>Long-lasting nano-ceramic protection that repels water, dirt, and UV — keeping your car cleaner for longer.</p>
+                <ul><li>Professional-grade coating</li><li>Hydrophobic protection</li><li>UV &amp; contaminant shield</li><li>1–3 year durability</li></ul>
+            </div>
+            <div class="srv rev">
+                <div class="srv-ico"><i class="fas fa-cog"></i></div>
+                <h3>Engine Bay Detail</h3>
+                <p>A clean engine runs cooler and is easier to inspect. We degrease, rinse, and dress your engine bay safely.</p>
+                <ul><li>Degreaser application</li><li>Careful rinse &amp; dry</li><li>Plastic dressing</li><li>Component protection</li></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how">
+    <div class="container">
+        <div class="tc rev">
+            <span class="lbl">The Process</span>
+            <h2 class="h2">Effortlessly <span class="gold-g">Simple</span></h2>
+            <p class="lead">Three steps and your car is taken care of. No hassle, no driving around — we handle everything from start to finish.</p>
+        </div>
+        <div class="steps">
+            <div class="step rev">
+                <div class="step-n">01</div>
+                <div class="step-ico"><i class="fab fa-whatsapp"></i></div>
+                <h3>Book via WhatsApp</h3>
+                <p>Message us your location, vehicle type, and preferred package. We confirm your slot instantly — no app needed.</p>
+            </div>
+            <div class="step rev">
+                <div class="step-n">02</div>
+                <div class="step-ico"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>We Arrive at You</h3>
+                <p>Our professional team arrives at your home, office, or anywhere in Cape Town — fully equipped with everything.</p>
+            </div>
+            <div class="step rev">
+                <div class="step-n">03</div>
+                <div class="step-ico"><i class="fas fa-star"></i></div>
+                <h3>Drive Away Gleaming</h3>
+                <p>Sit back while we work our magic. Your car is returned spotless, fresh, and showroom-ready. Every single time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+    <div class="container">
+        <div class="tc rev">
+            <span class="lbl">Transparent Pricing</span>
+            <h2 class="h2">Simple Packages,<br><span class="gold-g">No Surprises</span></h2>
+            <p class="lead">Flat-rate pricing with everything included. Choose the package that suits your car and your needs.</p>
+        </div>
+        <div class="price-grid">
+
+            <div class="pc rev">
+                <div class="pc-tier">Starter</div>
+                <div class="pc-name">Essential Wash</div>
+                <div class="pc-tag">Perfect for a quick refresh</div>
+                <div class="pc-amt"><span class="pc-cur">R</span><span class="pc-val">249</span></div>
+                <div class="pc-note">Sedans &amp; Hatchbacks &middot; SUVs from R299</div>
+                <div class="pc-div"></div>
+                <ul class="pc-feats">
+                    <li><i class="fas fa-check"></i> Exterior hand wash</li>
+                    <li><i class="fas fa-check"></i> Wheel &amp; tyre clean</li>
+                    <li><i class="fas fa-check"></i> Windows &amp; mirrors</li>
+                    <li><i class="fas fa-check"></i> Interior vacuum</li>
+                    <li><i class="fas fa-check"></i> Dashboard wipe</li>
+                    <li class="no"><i class="fas fa-times"></i> Wax / polish treatment</li>
+                    <li class="no"><i class="fas fa-times"></i> Leather treatment</li>
+                    <li class="no"><i class="fas fa-times"></i> Engine bay detail</li>
+                </ul>
+                <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Essential%20Wash%20%E2%80%94%20R249" class="btn btn-out btn-w" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Book This Package
+                </a>
+            </div>
+
+            <div class="pc hot rev">
+                <div class="pc-badge">Most Popular</div>
+                <div class="pc-tier">Premium</div>
+                <div class="pc-name">Full Valet</div>
+                <div class="pc-tag">Our signature experience</div>
+                <div class="pc-amt"><span class="pc-cur">R</span><span class="pc-val">549</span></div>
+                <div class="pc-note">Sedans &amp; Hatchbacks &middot; SUVs from R649</div>
+                <div class="pc-div"></div>
+                <ul class="pc-feats">
+                    <li><i class="fas fa-check"></i> Full exterior wash &amp; dry</li>
+                    <li><i class="fas fa-check"></i> Wheel &amp; tyre shine</li>
+                    <li><i class="fas fa-check"></i> Full interior deep clean</li>
+                    <li><i class="fas fa-check"></i> Leather / fabric treatment</li>
+                    <li><i class="fas fa-check"></i> Hand wax protection</li>
+                    <li><i class="fas fa-check"></i> Deodorising treatment</li>
+                    <li><i class="fas fa-check"></i> Tyre dressing</li>
+                    <li class="no"><i class="fas fa-times"></i> Paint correction</li>
+                </ul>
+                <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Full%20Valet%20%E2%80%94%20R549" class="btn btn-gold btn-w" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Book This Package
+                </a>
+            </div>
+
+            <div class="pc rev">
+                <div class="pc-tier">Elite</div>
+                <div class="pc-name">Signature Detail</div>
+                <div class="pc-tag">The ultimate treatment</div>
+                <div class="pc-amt"><span class="pc-cur">R</span><span class="pc-val">999</span></div>
+                <div class="pc-note">Sedans &middot; Luxury &amp; SUVs from R1,199</div>
+                <div class="pc-div"></div>
+                <ul class="pc-feats">
+                    <li><i class="fas fa-check"></i> Everything in Full Valet</li>
+                    <li><i class="fas fa-check"></i> Single-stage paint correction</li>
+                    <li><i class="fas fa-check"></i> Engine bay detail</li>
+                    <li><i class="fas fa-check"></i> Ceramic sealant coating</li>
+                    <li><i class="fas fa-check"></i> Headlight restoration</li>
+                    <li><i class="fas fa-check"></i> Odour elimination</li>
+                    <li><i class="fas fa-check"></i> Boot detail &amp; clean</li>
+                    <li><i class="fas fa-check"></i> 30-day protection guarantee</li>
+                </ul>
+                <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Signature%20Detail%20%E2%80%94%20R999" class="btn btn-out btn-w" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Book This Package
+                </a>
+            </div>
+
+        </div>
+        <p class="price-note rev" style="margin-top:40px;">
+            <strong>Not sure which package?</strong> Message us — we'll recommend the best option for your vehicle.<br>
+            Custom quotes available for trucks, minibuses &amp; fleet vehicles.
+        </p>
+    </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+    <div class="container rev">
+        <span class="lbl">Ready to Book?</span>
+        <h2 class="h2">Your Car Is One<br><span class="gold-g">Message Away</span></h2>
+        <p class="lead" style="margin:0 auto;">Available 7 days a week across Cape Town. Same-day bookings welcome where slots allow.</p>
+        <div class="cta-btns">
+            <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20a%20car%20wash" class="btn btn-gold" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i> Book on WhatsApp Now
+            </a>
+            <a href="tel:+27XXXXXXXXX" class="btn btn-out">
+                <i class="fas fa-phone"></i> Call Us Directly
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+    <div class="container">
+        <div class="tc rev">
+            <span class="lbl">Our Work</span>
+            <h2 class="h2">Results That<br><span class="gold-g">Speak For Themselves</span></h2>
+            <p class="lead">Every car gets our full attention. A glimpse of the transformations we deliver — before and after, every time.</p>
+        </div>
+        <div class="gal-grid">
+
+            <!-- Before / After hero -->
+            <div class="gi span2 rev">
+                <div class="ba">
+                    <div class="ba-side">
+                        <div class="ba-ph ba-before"><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1000&q=80" alt="Car before detailing" loading="lazy"></div>
+                        <div class="ba-tag">Before</div>
+                    </div>
+                    <div class="ba-side">
+                        <div class="ba-ph ba-after"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80" alt="Car after detailing — showroom clean" loading="lazy"></div>
+                        <div class="ba-tag">After</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gi rev">
+                <div class="gp"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="Luxury car exterior full valet" loading="lazy"></div>
+                <div class="g-ov"><span class="g-lbl">BMW 3 Series — Full Valet</span></div>
+            </div>
+            <div class="gi rev">
+                <div class="gp"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80" alt="Car interior detail clean" loading="lazy"></div>
+                <div class="g-ov"><span class="g-lbl">Toyota Prado — Interior Detail</span></div>
+            </div>
+            <div class="gi rev">
+                <div class="gp"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" alt="Ceramic coating paint protection" loading="lazy"></div>
+                <div class="g-ov"><span class="g-lbl">Mercedes C-Class — Ceramic Coating</span></div>
+            </div>
+            <div class="gi rev">
+                <div class="gp"><img src="https://images.unsplash.com/photo-1617469767533-01dcf6e3f26d?auto=format&fit=crop&w=800&q=80" alt="Wheel and tyre detail treatment" loading="lazy"></div>
+                <div class="g-ov"><span class="g-lbl">Audi Q7 — Wheel &amp; Tyre Treatment</span></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi">
+    <div class="container">
+        <div class="tc rev">
+            <span class="lbl">What Clients Say</span>
+            <h2 class="h2">Trusted by Cape Town<br><span class="gold-g">Car Owners</span></h2>
+        </div>
+        <div class="tg">
+            <div class="tc-card rev">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="tq">"Absolutely incredible service. They came to my office in Century City, did a full valet while I was in meetings, and my car looked better than when I bought it. Will not use anyone else."</p>
+                <div class="ta"><div class="av">SJ</div><div><div class="an">Sarah J.</div><div class="al">Century City, Cape Town</div></div></div>
+            </div>
+            <div class="tc-card rev">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="tq">"I've used probably 10 different car washes in Cape Town. These guys are on another level. The interior on my Prado looked factory fresh. Communication via WhatsApp was fast and easy."</p>
+                <div class="ta"><div class="av">MV</div><div><div class="an">Michael V.</div><div class="al">Constantia, Cape Town</div></div></div>
+            </div>
+            <div class="tc-card rev">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="tq">"Got the ceramic coating done and I cannot believe how water just beads off my car now. Three months later and it still looks like it was just washed. Absolute game changer."</p>
+                <div class="ta"><div class="av">TA</div><div><div class="an">Taryn A.</div><div class="al">Sea Point, Cape Town</div></div></div>
+            </div>
+            <div class="tc-card rev">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="tq">"Booked at 8pm the night before, they were at my house by 9am. My wife's car had been through serious kids-and-dogs damage. They handed it back looking brand new. Jaw-dropping."</p>
+                <div class="ta"><div class="av">RN</div><div><div class="an">Ryan N.</div><div class="al">Claremont, Cape Town</div></div></div>
+            </div>
+            <div class="tc-card rev">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="tq">"Professional, punctual, and the results were outstanding. I use them for all three of my cars now. Worth every cent — the convenience alone makes it a no-brainer."</p>
+                <div class="ta"><div class="av">LP</div><div><div class="an">Liesl P.</div><div class="al">Stellenbosch</div></div></div>
+            </div>
+            <div class="tc-card rev">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="tq">"Used them for our company fleet of 6 vehicles. Competitive pricing, consistent results, and they fit around our schedule. The team loves that the cars are always clean with zero downtime."</p>
+                <div class="ta"><div class="av">JM</div><div><div class="an">James M.</div><div class="al">Cape Town CBD</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section class="section areas">
+    <div class="container">
+        <div class="tc rev">
+            <span class="lbl">Coverage</span>
+            <h2 class="h2">We Serve All<br><span class="gold-g">Cape Town Areas</span></h2>
+            <p class="lead">From the City Bowl to the suburbs — if you're in Cape Town, we come to you. Not sure if we cover your area? Just ask.</p>
+        </div>
+        <div class="areas-g rev">
+            <div class="area"><i class="fas fa-map-pin"></i>Cape Town CBD</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Sea Point</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Green Point</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Camps Bay</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Clifton</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Century City</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Claremont</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Constantia</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Rondebosch</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Newlands</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Pinelands</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Bellville</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Milnerton</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Table View</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Blouberg</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Hout Bay</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Tokai</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Stellenbosch</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Somerset West</div>
+            <div class="area"><i class="fas fa-map-pin"></i>Paarl</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT / BOOKING -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="rev">
+            <span class="lbl">Get In Touch</span>
+            <h2 class="h2">Book Your<br><span class="gold-g">Detailing Session</span></h2>
+        </div>
+        <div class="con-grid">
+            <div class="con-info rev-l">
+                <p class="con-intro">The fastest way to book is via <strong style="color:var(--gold)">WhatsApp</strong>. We typically respond within minutes and confirm your slot on the spot.</p>
+                <div class="con-item">
+                    <div class="con-ico"><i class="fab fa-whatsapp"></i></div>
+                    <div><div class="con-t">WhatsApp (Preferred)</div><div class="con-v">+27 XX XXX XXXX</div></div>
+                </div>
+                <div class="con-item">
+                    <div class="con-ico"><i class="fas fa-phone"></i></div>
+                    <div><div class="con-t">Phone</div><div class="con-v">+27 XX XXX XXXX</div></div>
+                </div>
+                <div class="con-item">
+                    <div class="con-ico"><i class="fas fa-envelope"></i></div>
+                    <div><div class="con-t">Email</div><div class="con-v">hello@capetownvalet.co.za</div></div>
+                </div>
+                <div class="con-item">
+                    <div class="con-ico"><i class="fas fa-clock"></i></div>
+                    <div><div class="con-t">Hours</div><div class="con-v">Mon – Sat: 7:00 AM – 6:00 PM<br>Sunday: 8:00 AM – 3:00 PM</div></div>
+                </div>
+                <div class="con-item">
+                    <div class="con-ico"><i class="fas fa-map-marker-alt"></i></div>
+                    <div><div class="con-t">Service Area</div><div class="con-v">Cape Town &amp; Surrounds<br>We come to your location</div></div>
+                </div>
+                <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20a%20car%20wash" class="btn btn-gold" target="_blank" rel="noopener" style="align-self:flex-start;">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+
+            <div class="con-form rev-r">
+                <div class="form-h">Send a Booking Request</div>
+                <div class="form-sh">We'll confirm availability and pricing via WhatsApp or email.</div>
+                <form id="bForm" onsubmit="submitForm(event)">
+                    <div class="f2col">
+                        <div class="fg"><label class="flb">First Name</label><input type="text" class="fi" placeholder="John" required></div>
+                        <div class="fg"><label class="flb">Last Name</label><input type="text" class="fi" placeholder="Smith" required></div>
+                    </div>
+                    <div class="fg"><label class="flb">Phone / WhatsApp</label><input type="tel" class="fi" placeholder="+27 81 234 5678" required></div>
+                    <div class="fg"><label class="flb">Email</label><input type="email" class="fi" placeholder="john@example.com"></div>
+                    <div class="fg"><label class="flb">Vehicle</label><input type="text" class="fi" placeholder="e.g. BMW 3 Series 2021"></div>
+                    <div class="f2col">
+                        <div class="fg">
+                            <label class="flb">Package</label>
+                            <select class="fi">
+                                <option value="">Select package</option>
+                                <option>Essential Wash — R249</option>
+                                <option>Full Valet — R549</option>
+                                <option>Signature Detail — R999</option>
+                                <option>Custom / Not sure</option>
+                            </select>
+                        </div>
+                        <div class="fg"><label class="flb">Preferred Date</label><input type="date" class="fi"></div>
+                    </div>
+                    <div class="fg"><label class="flb">Location / Area</label><input type="text" class="fi" placeholder="e.g. Claremont, Cape Town"></div>
+                    <div class="fg"><label class="flb">Additional Notes</label><textarea class="fi" placeholder="Any specific requirements..."></textarea></div>
+                    <button type="submit" class="btn btn-gold btn-w"><i class="fas fa-paper-plane"></i> Send Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="foot-g">
+            <div class="foot-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-m">Cape Town <span>Valet</span></span>
+                    <span class="logo-s">Premium Mobile Detailing</span>
+                </a>
+                <p>Cape Town's most trusted mobile car wash and detailing service. We bring the showroom to your door — professionally, conveniently, and to an exceptional standard.</p>
+                <div class="soc">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/27XXXXXXXXX" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="foot-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Exterior Wash</a></li>
+                    <li><a href="#services">Interior Detail</a></li>
+                    <li><a href="#services">Full Valet</a></li>
+                    <li><a href="#services">Paint Correction</a></li>
+                    <li><a href="#services">Ceramic Coating</a></li>
+                    <li><a href="#services">Fleet Packages</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Book Now</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+27XXXXXXXXX">+27 XX XXX XXXX</a></li>
+                    <li><a href="mailto:hello@capetownvalet.co.za">hello@capetownvalet.co.za</a></li>
+                    <li><a href="#contact">Cape Town, South Africa</a></li>
+                    <li style="color:var(--g3);pointer-events:none;">Mon–Sat: 7am – 6pm</li>
+                    <li style="color:var(--g3);pointer-events:none;">Sun: 8am – 3pm</li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-bot">
+            <p>&copy; 2024 Cape Town Valet. All rights reserved. | <span>Premium Mobile Car Detailing</span></p>
+            <p>Crafted with <span>&diams;</span> in Cape Town, South Africa</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+    <div class="wa-tip">Book a wash — we reply fast!</div>
+    <a href="https://wa.me/27XXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20book%20a%20car%20wash"
+       class="wa-btn" target="_blank" rel="noopener" aria-label="Book via WhatsApp">
+        <div class="wa-ring"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+<script>
+    // Sticky header
+    const hdr = document.getElementById('hdr');
+    window.addEventListener('scroll', () => {
+        hdr.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Mobile nav
+    function navToggle() {
+        const m = document.getElementById('mobNav');
+        m.classList.toggle('open');
+        document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+    }
+
+    // Scroll reveal with sibling stagger
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const parent = el.parentElement;
+            const siblings = [...parent.querySelectorAll('.rev,.rev-l,.rev-r')];
+            const i = siblings.indexOf(el);
+            setTimeout(() => el.classList.add('on'), Math.min(i, 5) * 110);
+            io.unobserve(el);
+        });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el => io.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navAs    = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+        navAs.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold)' : ''; });
+    }, { passive: true });
+
+    // Form → WhatsApp redirect
+    function submitForm(e) {
+        e.preventDefault();
+        const f = e.target;
+        const get = sel => (f.querySelector(sel) || {}).value || '';
+        const name    = get('input[placeholder="John"]') + ' ' + get('input[placeholder="Smith"]');
+        const phone   = get('input[type="tel"]');
+        const vehicle = get('input[placeholder="e.g. BMW 3 Series 2021"]');
+        const pkg     = get('select');
+        const date    = get('input[type="date"]');
+        const loc     = get('input[placeholder="e.g. Claremont, Cape Town"]');
+        const notes   = get('textarea');
+        let msg = `Hi! I'd like to book a car wash.%0A%0A`;
+        if (name.trim())   msg += `*Name:* ${name.trim()}%0A`;
+        if (phone)         msg += `*Phone:* ${phone}%0A`;
+        if (vehicle)       msg += `*Vehicle:* ${vehicle}%0A`;
+        if (pkg)           msg += `*Package:* ${pkg}%0A`;
+        if (date)          msg += `*Date:* ${date}%0A`;
+        if (loc)           msg += `*Location:* ${loc}%0A`;
+        if (notes)         msg += `*Notes:* ${notes}%0A`;
+        window.open(`https://wa.me/27XXXXXXXXX?text=${msg}`, '_blank');
+    }
+</script>
+</body>
+</html>
